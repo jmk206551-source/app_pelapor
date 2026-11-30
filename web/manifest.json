@@ -1,11 +1,11 @@
 {
-    "name": "app_lapor",
-    "short_name": "app_lapor",
+    "name": "LaporJalan",
+    "short_name": "LaporJalan",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#F7F9F8",
+    "theme_color": "#176B50",
+    "description": "Pelaporan permasalahan daerah dan layanan publik.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

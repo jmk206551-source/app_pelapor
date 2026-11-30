@@ -10,10 +10,19 @@ class AppLogo extends StatelessWidget {
     width: size,
     height: size,
     decoration: BoxDecoration(
-      color: AppTheme.primary,
-      borderRadius: BorderRadius.circular(size * .28),
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(size * .22),
+      border: Border.all(color: const Color(0xFFE2E8E5)),
     ),
-    child: Icon(Icons.route_rounded, color: Colors.white, size: size * .58),
+    child: ClipRRect(
+      borderRadius: BorderRadius.circular(size * .18),
+      child: Image.asset(
+        'assets/app_logo.png',
+        width: size,
+        height: size,
+        fit: BoxFit.contain,
+      ),
+    ),
   );
 }
 
