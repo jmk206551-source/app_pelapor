@@ -1,6 +1,6 @@
 {
-    "name": "LaporJalan",
-    "short_name": "LaporJalan",
+    "name": "CivicLens",
+    "short_name": "CivicLens",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#F7F9F8",

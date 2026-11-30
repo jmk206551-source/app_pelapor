@@ -7,7 +7,7 @@ class AboutScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Tentang LaporJalan')),
+      appBar: AppBar(title: const Text('Tentang CivicLens')),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
@@ -15,7 +15,7 @@ class AboutScreen extends StatelessWidget {
           const SizedBox(height: 14),
           const Center(
             child: Text(
-              'LaporJalan',
+              'CivicLens',
               style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900),
             ),
           ),
@@ -26,7 +26,7 @@ class AboutScreen extends StatelessWidget {
             child: Padding(
               padding: EdgeInsets.all(16),
               child: Text(
-                'LaporJalan membantu masyarakat melaporkan kerusakan jalan, memantau status, berpartisipasi dalam verifikasi, dan melihat transparansi proses.',
+                'CivicLens membantu masyarakat melaporkan berbagai permasalahan daerah, memantau status, berpartisipasi dalam verifikasi, dan melihat transparansi proses.',
               ),
             ),
           ),

@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>LaporJalan</string>
+	<string>CivicLens</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -15,7 +15,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>LaporJalan</string>
+	<string>CivicLens</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -67,8 +67,8 @@
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>NSCameraUsageDescription</key>
-	<string>LaporJalan membutuhkan akses kamera untuk mengambil foto bukti laporan.</string>
+	<string>CivicLens membutuhkan akses kamera untuk mengambil foto bukti laporan.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>LaporJalan membutuhkan akses galeri untuk memilih foto bukti laporan.</string>
+	<string>CivicLens membutuhkan akses galeri untuk memilih foto bukti laporan.</string>
 </dict>
 </plist>

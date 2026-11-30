@@ -20,7 +20,7 @@ class LaporJalanApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'LaporJalan',
+      title: 'CivicLens',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.theme(compact: false),
       home: const LoginScreen(),

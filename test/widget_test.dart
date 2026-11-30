@@ -12,7 +12,7 @@ import 'package:app_lapor/main.dart';
 import 'package:app_lapor/state/app_state.dart';
 
 void main() {
-  testWidgets('LaporJalan login screen loads', (WidgetTester tester) async {
+  testWidgets('CivicLens login screen loads', (WidgetTester tester) async {
     await tester.pumpWidget(
       ChangeNotifierProvider(
         create: (_) => AppState(),
@@ -21,7 +21,7 @@ void main() {
     );
 
     // Verify that the login screen displays the correct text.
-    expect(find.text('LaporJalan'), findsOneWidget);
+    expect(find.text('CivicLens'), findsOneWidget);
     expect(find.text('Masuk sebagai pengguna biasa'), findsOneWidget);
   });
 }

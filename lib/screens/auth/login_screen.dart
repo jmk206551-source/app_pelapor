@@ -43,7 +43,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 const SizedBox(height: 12),
                 const Center(
                   child: Text(
-                    'LaporJalan',
+                    'CivicLens',
                     style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900),
                   ),
                 ),
