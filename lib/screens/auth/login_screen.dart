@@ -39,7 +39,7 @@ class _LoginScreenState extends State<LoginScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SizedBox(height: 20),
-                const Center(child: AppLogo(size: 64)),
+                const Center(child: AppLogo(size: 112)),
                 const SizedBox(height: 12),
                 const Center(
                   child: Text(
