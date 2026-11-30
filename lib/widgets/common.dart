@@ -17,7 +17,7 @@ class AppLogo extends StatelessWidget {
     child: ClipRRect(
       borderRadius: BorderRadius.circular(size * .18),
       child: Image.asset(
-        'assets/app_logo.png',
+        'assets/app_logo.jpg',
         width: size,
         height: size,
         fit: BoxFit.contain,
