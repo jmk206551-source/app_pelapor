@@ -20,7 +20,7 @@ class MainScreen extends StatelessWidget {
       MapScreen(),
       ProfileScreen(),
     ];
-    return Scaffold(
+    final app = Scaffold(
       body: IndexedStack(index: state.selectedTab, children: pages),
       bottomNavigationBar: NavigationBar(
         selectedIndex: state.selectedTab,
@@ -54,5 +54,6 @@ class MainScreen extends StatelessWidget {
         ],
       ),
     );
+    return app;
   }
 }

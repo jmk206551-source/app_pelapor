@@ -2,9 +2,9 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
-import '../../core/constants/report_categories.dart';
 import '../../models/report_model.dart';
 import '../../widgets/common.dart';
+import '../../widgets/report_photo.dart';
 import '../ledger/ledger_screen.dart';
 
 class ReportDetailScreen extends StatelessWidget {
@@ -39,17 +39,11 @@ class ReportDetailScreen extends StatelessWidget {
               borderRadius: BorderRadius.circular(14),
               color: const Color(0xFFEAF0ED),
             ),
-            child: report.photoPath != null
-                ? Image.file(File(report.photoPath!), fit: BoxFit.cover)
-                : Image.asset(
-                    report.photoAsset ??
-                        ReportCategories.imageFor(
-                          report.subcategory.isNotEmpty
-                              ? report.subcategory
-                              : report.category,
-                        ),
-                    fit: BoxFit.cover,
-                  ),
+            child: ReportPhoto(
+              report: report,
+              height: 220,
+              width: double.infinity,
+            ),
           ),
           const SizedBox(height: 14),
           Row(

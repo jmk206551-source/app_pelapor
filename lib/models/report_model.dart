@@ -33,6 +33,7 @@ class ReportModel {
   final bool isMine;
   final String? photoPath;
   final String? afterPhotoPath;
+  final List<int>? photoBytes;
   final CvResult cv;
   Map<String, int> reportVotes;
   Map<String, int> completionVotes;
@@ -59,6 +60,7 @@ class ReportModel {
     required this.isMine,
     this.photoPath,
     this.afterPhotoPath,
+    this.photoBytes,
     required this.cv,
     Map<String, int>? reportVotes,
     Map<String, int>? completionVotes,

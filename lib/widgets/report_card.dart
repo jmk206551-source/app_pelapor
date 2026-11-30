@@ -1,10 +1,8 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 
-import '../core/constants/report_categories.dart';
 import '../models/report_model.dart';
 import 'common.dart';
+import 'report_photo.dart';
 
 class ReportCard extends StatelessWidget {
   final ReportModel report;
@@ -28,17 +26,7 @@ class ReportCard extends StatelessWidget {
                 color: const Color(0xFFEAF0ED),
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: report.photoPath != null
-                  ? Image.file(File(report.photoPath!), fit: BoxFit.cover)
-                  : Image.asset(
-                      report.photoAsset ??
-                          ReportCategories.imageFor(
-                            report.subcategory.isNotEmpty
-                                ? report.subcategory
-                                : report.category,
-                          ),
-                      fit: BoxFit.cover,
-                    ),
+              child: ReportPhoto(report: report, height: 82, width: 82),
             ),
             const SizedBox(width: 12),
             Expanded(

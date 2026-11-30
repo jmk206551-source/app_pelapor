@@ -1,10 +1,8 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 
-import '../../core/constants/report_categories.dart';
 import '../../models/report_model.dart';
 import '../../widgets/common.dart';
+import '../../widgets/report_photo.dart';
 import 'report_detail_screen.dart';
 
 class ReportAnalysisScreen extends StatelessWidget {
@@ -38,24 +36,11 @@ class ReportAnalysisScreen extends StatelessWidget {
         const SizedBox(height: 14),
         ClipRRect(
           borderRadius: BorderRadius.circular(14),
-          child: report.photoPath != null
-              ? Image.file(
-                  File(report.photoPath!),
-                  height: 220,
-                  width: double.infinity,
-                  fit: BoxFit.cover,
-                )
-              : Image.asset(
-                  report.photoAsset ??
-                      ReportCategories.imageFor(
-                        report.subcategory.isNotEmpty
-                            ? report.subcategory
-                            : report.category,
-                      ),
-                  height: 220,
-                  width: double.infinity,
-                  fit: BoxFit.cover,
-                ),
+          child: ReportPhoto(
+            report: report,
+            height: 220,
+            width: double.infinity,
+          ),
         ),
         const SizedBox(height: 14),
         StatusBadge(status: report.cv.status),

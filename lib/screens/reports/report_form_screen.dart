@@ -1,4 +1,4 @@
-import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -8,6 +8,7 @@ import '../../core/constants/report_categories.dart';
 import '../../models/report_model.dart';
 import '../../state/app_state.dart';
 import '../../widgets/common.dart';
+import '../../widgets/report_photo.dart';
 import 'report_analysis_screen.dart';
 
 class ReportFormScreen extends StatefulWidget {
@@ -26,18 +27,30 @@ class _ReportFormScreenState extends State<ReportFormScreen> {
   String urgency = 'Sedang';
   String location = 'Jl. Sudirman';
   String? photo;
+  Uint8List? photoBytes;
 
   Future<void> pickPhoto() async {
     final picked = await ImagePicker().pickImage(
       source: ImageSource.gallery,
       imageQuality: 78,
     );
-    if (picked != null) setState(() => photo = picked.path);
+    if (picked != null) {
+      setState(() {
+        photo = picked.path;
+        photoBytes = null; // Reset photoBytes when a new photo is picked
+      });
+
+      // Read the bytes of the selected image file
+      final bytes = await picked.readAsBytes();
+      setState(() {
+        photoBytes = bytes;
+      });
+    }
   }
 
   void submit() {
     if (!formKey.currentState!.validate()) return;
-    if (photo == null) {
+    if (photo == null && photoBytes == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Pilih foto bukti laporan terlebih dahulu'),
@@ -70,6 +83,7 @@ class _ReportFormScreenState extends State<ReportFormScreen> {
       ),
       reportVotes: {'sesuai': 0, 'tidak_sesuai': 0, 'ragu': 0},
       completionVotes: {'sesuai': 0, 'tidak_sesuai': 0, 'ragu': 0},
+      photoBytes: photoBytes,
     );
 
     context.read<AppState>().addReport(report);
@@ -124,7 +138,12 @@ class _ReportFormScreenState extends State<ReportFormScreen> {
                     : Stack(
                         fit: StackFit.expand,
                         children: [
-                          Image.file(File(photo!), fit: BoxFit.cover),
+                          ReportPhoto(
+                            photoPath: photo,
+                            photoBytes: photoBytes,
+                            height: 180,
+                            width: double.infinity,
+                          ),
                           Positioned(
                             right: 8,
                             bottom: 8,
@@ -138,7 +157,10 @@ class _ReportFormScreenState extends State<ReportFormScreen> {
                                 ),
                                 const SizedBox(width: 6),
                                 FilledButton.icon(
-                                  onPressed: () => setState(() => photo = null),
+                                  onPressed: () => setState(() {
+                                    photo = null;
+                                    photoBytes = null;
+                                  }),
                                   icon: const Icon(Icons.delete_outline),
                                   style: FilledButton.styleFrom(
                                     backgroundColor: const Color(0xFFB94A48),

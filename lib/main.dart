@@ -23,7 +23,36 @@ class LaporJalanApp extends StatelessWidget {
       title: 'CivicLens',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.theme(compact: false),
-      home: const LoginScreen(),
+      home: const ResponsiveWrapper(child: LoginScreen()),
+    );
+  }
+}
+
+class ResponsiveWrapper extends StatelessWidget {
+  final Widget child;
+
+  const ResponsiveWrapper({super.key, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+
+        if (width > 700) {
+          return ColoredBox(
+            color: const Color(0xFFF1F4F2),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 480),
+                child: ClipRect(child: child),
+              ),
+            ),
+          );
+        }
+
+        return child;
+      },
     );
   }
 }
